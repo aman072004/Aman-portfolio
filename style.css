@@ -200,3 +200,48 @@ h1.slide { animation-delay: 0.15s; }
 @media (prefers-reduced-motion: reduce) {
   * { animation: none !important; transition: none !important; }
 }
+
+
+/* ===== Hover effects from the first version ===== */
+
+/* 1. Golden line across the top of every box */
+.card, .cta { position: relative; overflow: hidden; }
+.card::before, .cta::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background: linear-gradient(90deg, var(--gold), var(--light-gold));
+  transform: scaleX(0.20);
+  transform-origin: left;
+  transition: transform 0.6s;
+}
+.card:hover::before, .cta:hover::before { transform: scaleX(1); }
+
+/* 2. Golden underline on menu links */
+nav a {
+  background: linear-gradient(var(--gold), var(--gold)) left bottom / 0 2px no-repeat;
+  transition: background-size 0.5s;
+}
+nav a:hover, nav a:focus-visible { background-size: 100% 2px; }
+
+/* 3. Shine that sweeps across buttons */
+.btn { position: relative; overflow: hidden; }
+.btn::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -70%;
+  width: 40%;
+  height: 100%;
+  background: #ffffff66;
+  transform: skewX(-20deg);
+  transition: left 0.7s;
+}
+.btn:hover::after { left: 130%; }
+
+/* 4. Footer links slide a little */
+.foot a { transition: color 0.2s, transform 0.2s; }
+.foot a:hover { transform: translateX(4px); }
